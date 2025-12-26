@@ -16,7 +16,104 @@ Configuration for the [Adafruit Feather RP2040 with USB Type A Host](https://www
 - STEMMA QT / I2C connector on GPIO 2/3
 - 21 GPIO pins total
 
-## Pin Mapping
+## Pinout Diagram
+
+```
+                    Adafruit Feather RP2040 USB Host
+                         GP2040-CE Wiring Guide
+
+                          ┌─────────────────┐
+                          │    [USB-A]      │  <- USB Host Port
+                          │   USB HOST      │     (for auth dongles)
+                          └────────┬────────┘
+        ┌──────────────────────────┴──────────────────────────┐
+        │  ┌────┐                                    ┌────┐   │
+        │  │RST │                                    │USB-C   │
+        │  └────┘        [  NeoPixel LED  ]          └────┘   │
+        │                     (GPIO 21)                       │
+        │   ( ) 3.3V                              BAT ( )     │
+        │   ( ) AREF                              EN  ( )     │
+        │   ( ) GND ←── ACTIVE LOW ACCENT ──→     USB ( )     │
+        │                                                     │
+        │   ○ A0/D26 ─── L3 (Left Stick)          3.3V  ○     │
+        │   ○ A1/D27 ─── R3 (Right Stick)         GND   ○     │
+        │   ○ A2/D28 ─── A1 (Home/PS)             D24 ──○─── S1 (Select)
+        │   ○ A3/D29 ─── A2 (Capture)             D25 ──○─── S2 (Start)
+        │                                                     │
+        │   ○ D4  ────── UP                   SCK/D14 ──○─── R1
+        │   ○ D5  ────── DOWN                  MO/D15 ──○─── L2
+        │   ○ D6  ────── LEFT                     D19 ──○─── R2
+        │   ○ D7  ────── RIGHT (Boot btn)                     │
+        │   ○ MI/D8 ──── B1 (Cross/A)             D12 ──○─── L1
+        │   ○ D9  ────── B2 (Circle/B)            D11 ──○─── B4 (Triangle/Y)
+        │   ○ D10 ────── B3 (Square/X)            D10 ──○     │
+        │                                                     │
+        │   ○ TX/D0                           SCL/D3  ○ ──┐   │
+        │   ○ RX/D1                           SDA/D2  ○ ──┼─ I2C Display
+        │                                                 │   │
+        │                                        STEMMA QT├───│
+        │                                                     │
+        └─────────────────────────────────────────────────────┘
+
+        ○ = Button connection point (directly to GND for activation)
+        All buttons are active-low (connect button between GPIO and GND)
+
+
+    ┌──────────────────────────────────────────────────────────────┐
+    │                      BUTTON WIRING                           │
+    ├──────────────────────────────────────────────────────────────┤
+    │                                                              │
+    │   Button ──────┬────── GPIO Pin                              │
+    │                │                                             │
+    │               ─┴─                                            │
+    │               GND                                            │
+    │                                                              │
+    │   Each button connects between its GPIO pin and GND.         │
+    │   No external resistors needed (internal pull-ups used).     │
+    │                                                              │
+    └──────────────────────────────────────────────────────────────┘
+```
+
+## Wiring Summary
+
+### D-Pad (directly on left header)
+```
+GPIO 4  → UP
+GPIO 5  → DOWN
+GPIO 6  → LEFT
+GPIO 7  → RIGHT
+```
+
+### Face Buttons
+```
+GPIO 8  → B1 (Cross / A / K1)
+GPIO 9  → B2 (Circle / B / K2)
+GPIO 10 → B3 (Square / X / P1)
+GPIO 11 → B4 (Triangle / Y / P2)
+```
+
+### Shoulder Buttons
+```
+GPIO 12 → L1 (L / LB / P4)
+GPIO 14 → R1 (R / RB / P3)
+GPIO 15 → L2 (ZL / LT / K4)
+GPIO 19 → R2 (ZR / RT / K3)
+```
+
+### Start/Select & Extras
+```
+GPIO 24 → S1 (Select / Back / Coin)
+GPIO 25 → S2 (Start / Plus)
+GPIO 26 → L3 (Left Stick Click)
+GPIO 27 → R3 (Right Stick Click)
+GPIO 28 → A1 (Home / Guide / PS)
+GPIO 29 → A2 (Capture)
+```
+
+### Ground Connections
+Connect all button common wires to any **GND** pin on the board.
+
+## Pin Mapping Table
 
 | GP2040-CE | GPIO | Function | Notes |
 |-----------|------|----------|-------|
