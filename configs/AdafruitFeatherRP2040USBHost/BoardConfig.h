@@ -15,45 +15,50 @@
 // Pinout based on Adafruit Feather RP2040 with USB Type A Host
 // https://www.adafruit.com/product/5723
 //
+// LEFT HEADER: Movement + Face Buttons + Triggers (active gameplay)
+// RIGHT HEADER: System buttons (Select, Start, L3, R3, Home, Capture)
+//
 //                                                  // GP2040 | Xinput | Switch  | PS3/4/5  | Dinput | Arcade |
+// --- LEFT HEADER (Gameplay) ---
 #define GPIO_PIN_04 GpioAction::BUTTON_PRESS_UP     // UP     | UP     | UP      | UP       | UP     | UP     |
-#define GPIO_PIN_05 GpioAction::BUTTON_PRESS_DOWN   // DOWN   | DOWN   | DOWN    | DOWN     | DOWN   | DOWN   |
-#define GPIO_PIN_06 GpioAction::BUTTON_PRESS_LEFT   // LEFT   | LEFT   | LEFT    | LEFT     | LEFT   | LEFT   |
-#define GPIO_PIN_07 GpioAction::BUTTON_PRESS_RIGHT  // RIGHT  | RIGHT  | RIGHT   | RIGHT    | RIGHT  | RIGHT  |
-#define GPIO_PIN_08 GpioAction::BUTTON_PRESS_B1     // B1     | A      | B       | Cross    | 2      | K1     |
-#define GPIO_PIN_09 GpioAction::BUTTON_PRESS_B2     // B2     | B      | A       | Circle   | 3      | K2     |
-#define GPIO_PIN_10 GpioAction::BUTTON_PRESS_B3     // B3     | X      | Y       | Square   | 1      | P1     |
-#define GPIO_PIN_11 GpioAction::BUTTON_PRESS_B4     // B4     | Y      | X       | Triangle | 4      | P2     |
-#define GPIO_PIN_12 GpioAction::BUTTON_PRESS_L1     // L1     | LB     | L       | L1       | 5      | P4     |
-#define GPIO_PIN_14 GpioAction::BUTTON_PRESS_R1     // R1     | RB     | R       | R1       | 6      | P3     |
-#define GPIO_PIN_15 GpioAction::BUTTON_PRESS_L2     // L2     | LT     | ZL      | L2       | 7      | K4     |
-#define GPIO_PIN_19 GpioAction::BUTTON_PRESS_R2     // R2     | RT     | ZR      | R2       | 8      | K3     |
-#define GPIO_PIN_24 GpioAction::BUTTON_PRESS_S1     // S1     | Back   | Minus   | Select   | 9      | Coin   |
-#define GPIO_PIN_25 GpioAction::BUTTON_PRESS_S2     // S2     | Start  | Plus    | Start    | 10     | Start  |
-#define GPIO_PIN_26 GpioAction::BUTTON_PRESS_L3     // L3     | LS     | LS      | L3       | 11     | LS     |
-#define GPIO_PIN_27 GpioAction::BUTTON_PRESS_R3     // R3     | RS     | RS      | R3       | 12     | RS     |
-#define GPIO_PIN_28 GpioAction::BUTTON_PRESS_A1     // A1     | Guide  | Home    | PS       | 13     | ~      |
-#define GPIO_PIN_29 GpioAction::BUTTON_PRESS_A2     // A2     | ~      | Capture | ~        | 14     | ~      |
+#define GPIO_PIN_00 GpioAction::BUTTON_PRESS_DOWN   // DOWN   | DOWN   | DOWN    | DOWN     | DOWN   | DOWN   |
+#define GPIO_PIN_01 GpioAction::BUTTON_PRESS_LEFT   // LEFT   | LEFT   | LEFT    | LEFT     | LEFT   | LEFT   |
+#define GPIO_PIN_08 GpioAction::BUTTON_PRESS_RIGHT  // RIGHT  | RIGHT  | RIGHT   | RIGHT    | RIGHT  | RIGHT  |
+#define GPIO_PIN_14 GpioAction::BUTTON_PRESS_B1     // B1     | A      | B       | Cross    | 2      | K1     |
+#define GPIO_PIN_15 GpioAction::BUTTON_PRESS_B2     // B2     | B      | A       | Circle   | 3      | K2     |
+#define GPIO_PIN_24 GpioAction::BUTTON_PRESS_B3     // B3     | X      | Y       | Square   | 1      | P1     |
+#define GPIO_PIN_25 GpioAction::BUTTON_PRESS_B4     // B4     | Y      | X       | Triangle | 4      | P2     |
+#define GPIO_PIN_26 GpioAction::BUTTON_PRESS_L1     // L1     | LB     | L       | L1       | 5      | P4     |
+#define GPIO_PIN_27 GpioAction::BUTTON_PRESS_R1     // R1     | RB     | R       | R1       | 6      | P3     |
+#define GPIO_PIN_28 GpioAction::BUTTON_PRESS_L2     // L2     | LT     | ZL      | L2       | 7      | K4     |
+#define GPIO_PIN_29 GpioAction::BUTTON_PRESS_R2     // R2     | RT     | ZR      | R2       | 8      | K3     |
 
-// Setting GPIO pins to assigned by add-on
-// GPIO 0, 1: UART (optional display or serial)
+// --- RIGHT HEADER (System) ---
+#define GPIO_PIN_05 GpioAction::BUTTON_PRESS_S1     // S1     | Back   | Minus   | Select   | 9      | Coin   |
+#define GPIO_PIN_06 GpioAction::BUTTON_PRESS_S2     // S2     | Start  | Plus    | Start    | 10     | Start  |
+#define GPIO_PIN_09 GpioAction::BUTTON_PRESS_L3     // L3     | LS     | LS      | L3       | 11     | LS     |
+#define GPIO_PIN_10 GpioAction::BUTTON_PRESS_R3     // R3     | RS     | RS      | R3       | 12     | RS     |
+#define GPIO_PIN_11 GpioAction::BUTTON_PRESS_A1     // A1     | Guide  | Home    | PS       | 13     | ~      |
+#define GPIO_PIN_12 GpioAction::BUTTON_PRESS_A2     // A2     | ~      | Capture | ~        | 14     | ~      |
+
+// Setting GPIO pins to assigned by add-on or reserved
 // GPIO 2, 3: I2C (STEMMA QT / display)
-// GPIO 13: Onboard LED (used for turbo LED)
+// GPIO 7: Boot button (directly on PCB, not on header)
+// GPIO 13: Onboard red LED
 // GPIO 16, 17: USB Host D+/D-
 // GPIO 18: USB Host 5V boost enable
 // GPIO 20: NeoPixel power control
 // GPIO 21: NeoPixel data (used for player LEDs)
 //
-#define GPIO_PIN_00 GpioAction::ASSIGNED_TO_ADDON
-#define GPIO_PIN_01 GpioAction::ASSIGNED_TO_ADDON
-#define GPIO_PIN_02 GpioAction::ASSIGNED_TO_ADDON
-#define GPIO_PIN_03 GpioAction::ASSIGNED_TO_ADDON
-#define GPIO_PIN_13 GpioAction::ASSIGNED_TO_ADDON
-#define GPIO_PIN_16 GpioAction::NONE   // USB Host D+ - Reserved
-#define GPIO_PIN_17 GpioAction::NONE   // USB Host D- - Reserved
-#define GPIO_PIN_18 GpioAction::NONE   // USB Host 5V Enable - Reserved
-#define GPIO_PIN_20 GpioAction::NONE   // NeoPixel Power - Reserved
-#define GPIO_PIN_21 GpioAction::ASSIGNED_TO_ADDON
+#define GPIO_PIN_02 GpioAction::ASSIGNED_TO_ADDON   // I2C SDA (STEMMA QT)
+#define GPIO_PIN_03 GpioAction::ASSIGNED_TO_ADDON   // I2C SCL (STEMMA QT)
+#define GPIO_PIN_07 GpioAction::NONE                // Boot button (on PCB)
+#define GPIO_PIN_13 GpioAction::ASSIGNED_TO_ADDON   // Onboard LED
+#define GPIO_PIN_16 GpioAction::NONE                // USB Host D+ - Reserved
+#define GPIO_PIN_17 GpioAction::NONE                // USB Host D- - Reserved
+#define GPIO_PIN_18 GpioAction::NONE                // USB Host 5V Enable - Reserved
+#define GPIO_PIN_20 GpioAction::NONE                // NeoPixel Power - Reserved
+#define GPIO_PIN_21 GpioAction::ASSIGNED_TO_ADDON   // NeoPixel Data
 
 // Keyboard Mapping Configuration
 //                                            // GP2040 | Xinput | Switch  | PS3/4/5  | Dinput | Arcade |
