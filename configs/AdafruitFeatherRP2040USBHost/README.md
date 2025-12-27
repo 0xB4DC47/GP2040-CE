@@ -43,15 +43,15 @@ Configuration for the [Adafruit Feather RP2040 with USB Type A Host](https://www
            │                 buttons to GND          VBUS  ( )   │
            │                                                     │
            │   ○ A0  ─── L1                    D13 ──○ (LED)     │
-           │   ○ A1  ─── R1                    D12 ──○─── A2 (Capture)
-           │   ○ A2  ─── L2                    D11 ──○─── A1 (Home)
-           │   ○ A3  ─── R2                    D10 ──○─── R3
-           │   ○ D24 ─── B3 (Square)           D9  ──○─── L3
-           │   ○ D25 ─── B4 (Triangle)         D6  ──○─── S2 (Start)
-           │   ○ SCK ─── B1 (Cross)            D5  ──○─── S1 (Select)
-           │   ○ MO  ─── B2 (Circle)           SCL ──○─┐
-           │   ○ MI  ─── RIGHT                 SDA ──○─┼─ I2C Display
-           │   ○ RX  ─── LEFT                        ──┴─ (STEMMA QT)
+           │   ○ A1  ─── R1                    D12 ──○ (avail)  │
+           │   ○ A2  ─── L2                    D11 ──○ (avail)  │
+           │   ○ A3  ─── R2                    D10 ──○─── A2 (Capture)
+           │   ○ D24 ─── B3 (Square)           D9  ──○─── A1 (Home)
+           │   ○ D25 ─── B4 (Triangle)         D6  ──○─── R3
+           │   ○ SCK ─── B1 (Cross)            D5  ──○─── L3
+           │   ○ MO  ─── B2 (Circle)           SCL ──○─── S2 (Start)
+           │   ○ MI  ─── RIGHT                 SDA ──○─── S1 (Select)
+           │   ○ RX  ─── LEFT                               │
            │   ○ TX  ─── DOWN                               │
            │   ○ D4  ─── UP                                 │
            │                                                     │
@@ -108,12 +108,14 @@ Configuration for the [Adafruit Feather RP2040 with USB Type A Host](https://www
 
 | Pin Label | GPIO | Button | PlayStation | Xbox    | Switch  |
 |-----------|------|--------|-------------|---------|---------|
-| D5        | 5    | S1     | Select      | Back    | Minus   |
-| D6        | 6    | S2     | Start       | Start   | Plus    |
-| D9        | 9    | L3     | L3          | LS      | LS      |
-| D10       | 10   | R3     | R3          | RS      | RS      |
-| D11       | 11   | A1     | PS          | Guide   | Home    |
-| D12       | 12   | A2     | Touchpad    | Capture | Capture |
+| SDA       | 2    | S1     | Select      | Back    | Minus   |
+| SCL       | 3    | S2     | Start       | Start   | Plus    |
+| D5        | 5    | L3     | L3          | LS      | LS      |
+| D6        | 6    | R3     | R3          | RS      | RS      |
+| D9        | 9    | A1     | PS          | Guide   | Home    |
+| D10       | 10   | A2     | Touchpad    | Capture | Capture |
+| D11       | 11   | -      | (available) |         |         |
+| D12       | 12   | -      | (available) |         |         |
 
 ### Ground Connections
 Connect all button common wires to any **GND** pin on the board.
@@ -122,9 +124,9 @@ Connect all button common wires to any **GND** pin on the board.
 
 | GPIO | Pin Label | Function |
 |------|-----------|----------|
-| 2    | SDA       | I2C Display (STEMMA QT) |
-| 3    | SCL       | I2C Display (STEMMA QT) |
 | 7    | BUTTON    | Boot button (on PCB, not header) |
+| 11   | D11       | Available (unused) |
+| 12   | D12       | Available (unused) |
 | 13   | D13       | Onboard red LED |
 | 16   | -         | USB Host D+ |
 | 17   | -         | USB Host D- |
@@ -134,7 +136,7 @@ Connect all button common wires to any **GND** pin on the board.
 
 ## Features Enabled
 
-- **I2C Display**: Enabled on GPIO 2/3 (I2C1) - connect via STEMMA QT
+- **I2C Display**: Disabled (GPIO 2/3 used for Select/Start buttons)
 - **Board LED**: Uses onboard red LED on GPIO 13 as mode indicator
 - **NeoPixel**: Onboard RGB NeoPixel on GPIO 21 available for player LEDs
 - **Button Layout**: Stickless layout by default

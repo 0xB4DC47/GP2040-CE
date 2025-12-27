@@ -34,24 +34,24 @@
 #define GPIO_PIN_29 GpioAction::BUTTON_PRESS_R2     // R2     | RT     | ZR      | R2       | 8      | K3     |
 
 // --- RIGHT HEADER (System) ---
-#define GPIO_PIN_05 GpioAction::BUTTON_PRESS_S1     // S1     | Back   | Minus   | Select   | 9      | Coin   |
-#define GPIO_PIN_06 GpioAction::BUTTON_PRESS_S2     // S2     | Start  | Plus    | Start    | 10     | Start  |
-#define GPIO_PIN_09 GpioAction::BUTTON_PRESS_L3     // L3     | LS     | LS      | L3       | 11     | LS     |
-#define GPIO_PIN_10 GpioAction::BUTTON_PRESS_R3     // R3     | RS     | RS      | R3       | 12     | RS     |
-#define GPIO_PIN_11 GpioAction::BUTTON_PRESS_A1     // A1     | Guide  | Home    | PS       | 13     | ~      |
-#define GPIO_PIN_12 GpioAction::BUTTON_PRESS_A2     // A2     | ~      | Capture | ~        | 14     | ~      |
+#define GPIO_PIN_02 GpioAction::BUTTON_PRESS_S1     // S1     | Back   | Minus   | Select   | 9      | Coin   |
+#define GPIO_PIN_03 GpioAction::BUTTON_PRESS_S2     // S2     | Start  | Plus    | Start    | 10     | Start  |
+#define GPIO_PIN_05 GpioAction::BUTTON_PRESS_L3     // L3     | LS     | LS      | L3       | 11     | LS     |
+#define GPIO_PIN_06 GpioAction::BUTTON_PRESS_R3     // R3     | RS     | RS      | R3       | 12     | RS     |
+#define GPIO_PIN_09 GpioAction::BUTTON_PRESS_A1     // A1     | Guide  | Home    | PS       | 13     | ~      |
+#define GPIO_PIN_10 GpioAction::BUTTON_PRESS_A2     // A2     | ~      | Capture | ~        | 14     | ~      |
 
 // Setting GPIO pins to assigned by add-on or reserved
-// GPIO 2, 3: I2C (STEMMA QT / display)
 // GPIO 7: Boot button (directly on PCB, not on header)
+// GPIO 11, 12: Available (directly adjacent to GND on right header)
 // GPIO 13: Onboard red LED
 // GPIO 16, 17: USB Host D+/D-
 // GPIO 18: USB Host 5V boost enable
 // GPIO 20: NeoPixel power control
 // GPIO 21: NeoPixel data (used for player LEDs)
 //
-#define GPIO_PIN_02 GpioAction::ASSIGNED_TO_ADDON   // I2C SDA (STEMMA QT)
-#define GPIO_PIN_03 GpioAction::ASSIGNED_TO_ADDON   // I2C SCL (STEMMA QT)
+#define GPIO_PIN_11 GpioAction::NONE                // Available
+#define GPIO_PIN_12 GpioAction::NONE                // Available
 #define GPIO_PIN_07 GpioAction::NONE                // Boot button (on PCB)
 #define GPIO_PIN_13 GpioAction::ASSIGNED_TO_ADDON   // Onboard LED
 #define GPIO_PIN_16 GpioAction::NONE                // USB Host D+ - Reserved
@@ -97,12 +97,10 @@
 #define LED_FORMAT LED_FORMAT_GRB
 #define LEDS_PER_PIXEL 1
 
-// I2C Display Configuration (STEMMA QT connector on GPIO 2/3)
-#define HAS_I2C_DISPLAY 1
-#define I2C1_ENABLED 1
-#define I2C1_PIN_SDA 2
-#define I2C1_PIN_SCL 3
-#define DISPLAY_I2C_BLOCK i2c1
+// I2C Display Configuration
+// Note: GPIO 2/3 (STEMMA QT) are used for S1/S2 buttons in this config
+// Display is disabled by default - reconfigure pins if display is needed
+#define HAS_I2C_DISPLAY 0
 
 // Button Layout
 #define BUTTON_LAYOUT BUTTON_LAYOUT_STICKLESS
